@@ -1,0 +1,811 @@
+{
+  "dataset": {
+    "name": "Sample Superstore Sales Dataset (US Retail, 2014-2017)",
+    "source_url": "https://huggingface.co/s-a-n-08/superstoredataset1/resolve/main/Sample%20-%20Superstore.csv"
+  },
+  "cleaning": {
+    "orders": {
+      "raw_rows": 9994,
+      "raw_cols": 21,
+      "raw_columns": [
+        "Row ID",
+        "Order ID",
+        "Order Date",
+        "Ship Date",
+        "Ship Mode",
+        "Customer ID",
+        "Customer Name",
+        "Segment",
+        "Country",
+        "City",
+        "State",
+        "Postal Code",
+        "Region",
+        "Product ID",
+        "Category",
+        "Sub-Category",
+        "Product Name",
+        "Sales",
+        "Quantity",
+        "Discount",
+        "Profit"
+      ],
+      "raw_null_counts": {},
+      "exact_duplicate_rows": 0,
+      "business_duplicate_rows_removed": 1,
+      "duplicate_examples": [
+        {
+          "order_id": "US-2014-150119",
+          "order_date": "4/23/2014",
+          "product_id": "FUR-CH-10002965",
+          "sales": 281.372,
+          "quantity": 2
+        }
+      ],
+      "invalid_order_dates": 0,
+      "invalid_ship_dates": 0,
+      "negative_ship_days_removed": 0,
+      "invalid_sales_rows": 0,
+      "invalid_quantity_rows": 0,
+      "invalid_discount_rows": 0,
+      "cleaned_rows": 9993,
+      "rows_removed_total": 1,
+      "date_min": "2014-01-03",
+      "date_max": "2017-12-30",
+      "unique_orders": 5009,
+      "unique_customers": 793,
+      "unique_products": 1862,
+      "total_sales": 2296919.49,
+      "total_profit": 286409.08,
+      "total_quantity": 37871,
+      "avg_order_line_sales": 229.85,
+      "avg_discount": 0.1562,
+      "categories": [
+        "Furniture",
+        "Office Supplies",
+        "Technology"
+      ],
+      "regions": [
+        "Central",
+        "East",
+        "South",
+        "West"
+      ],
+      "segments": [
+        "Consumer",
+        "Corporate",
+        "Home Office"
+      ]
+    },
+    "daily": {
+      "total_calendar_days": 1458,
+      "active_order_days": 1237,
+      "zero_sales_days_filled": 221,
+      "pct_zero_sales_days": 15.16,
+      "daily_sales_mean": 1575.39,
+      "daily_sales_median": 823.48,
+      "daily_sales_std": 2225.64,
+      "daily_sales_min": 0.0,
+      "daily_sales_max": 28106.72
+    },
+    "weekly": {
+      "raw_week_bins": 209,
+      "trimmed_partial_leading_week": true,
+      "trimmed_partial_trailing_week": true,
+      "trimmed_leading_days": 3,
+      "trimmed_trailing_days": 6,
+      "complete_weeks": 207,
+      "date_min": "2014-01-12",
+      "date_max": "2017-12-24",
+      "zero_sales_weeks": 0,
+      "weekly_sales_mean": 11051.29,
+      "weekly_sales_median": 8866.18,
+      "weekly_sales_std": 7588.86,
+      "weekly_sales_min": 227.24,
+      "weekly_sales_max": 38176.81
+    },
+    "monthly": {
+      "total_months": 48,
+      "date_min": "2014-01-01",
+      "date_max": "2017-12-01",
+      "zero_sales_months": 0,
+      "monthly_sales_mean": 47852.49,
+      "monthly_sales_median": 39803.25,
+      "monthly_sales_std": 25200.57,
+      "monthly_sales_min": 4519.89,
+      "monthly_sales_max": 118447.82
+    }
+  },
+  "eda": {
+    "stl": {
+      "trend_strength": 0.1673,
+      "seasonal_strength": 0.5914,
+      "seasonal_amplitude_usd": 38033.89,
+      "residual_std_usd": 4515.8
+    },
+    "stationarity": {
+      "weekly_raw": {
+        "series": "Weekly Sales (raw)",
+        "adf_stat": -5.8813,
+        "adf_pvalue": 0.0,
+        "adf_lags": 1,
+        "adf_nobs": 205,
+        "adf_crit_5pct": -2.8757,
+        "kpss_stat": 0.929,
+        "kpss_pvalue": 0.01,
+        "kpss_lags": 7,
+        "kpss_crit_5pct": 0.463,
+        "verdict": "Trend-stationary / difference-stationary borderline"
+      },
+      "weekly_diff_1": {
+        "series": "Weekly Sales (diff=1)",
+        "adf_stat": -7.6955,
+        "adf_pvalue": 0.0,
+        "adf_lags": 8,
+        "adf_nobs": 197,
+        "adf_crit_5pct": -2.8763,
+        "kpss_stat": 0.2602,
+        "kpss_pvalue": 0.1,
+        "kpss_lags": 100,
+        "kpss_crit_5pct": 0.463,
+        "verdict": "Stationary"
+      },
+      "weekly_seasonal_diff_52": {
+        "series": "Weekly Sales (seasonal diff=52)",
+        "adf_stat": -8.4792,
+        "adf_pvalue": 0.0,
+        "adf_lags": 2,
+        "adf_nobs": 152,
+        "adf_crit_5pct": -2.8807,
+        "kpss_stat": 0.5607,
+        "kpss_pvalue": 0.028,
+        "kpss_lags": 9,
+        "kpss_crit_5pct": 0.463,
+        "verdict": "Trend-stationary / difference-stationary borderline"
+      },
+      "monthly_raw": {
+        "series": "Monthly Sales (raw)",
+        "adf_stat": -4.4936,
+        "adf_pvalue": 0.0002,
+        "adf_lags": 0,
+        "adf_nobs": 47,
+        "adf_crit_5pct": -2.9253,
+        "kpss_stat": 0.6433,
+        "kpss_pvalue": 0.0187,
+        "kpss_lags": 3,
+        "kpss_crit_5pct": 0.463,
+        "verdict": "Trend-stationary / difference-stationary borderline"
+      },
+      "monthly_diff_12": {
+        "series": "Monthly Sales (seasonal diff=12)",
+        "adf_stat": -1.486,
+        "adf_pvalue": 0.5404,
+        "adf_lags": 6,
+        "adf_nobs": 29,
+        "adf_crit_5pct": -2.9679,
+        "kpss_stat": 0.466,
+        "kpss_pvalue": 0.0493,
+        "kpss_lags": 2,
+        "kpss_crit_5pct": 0.463,
+        "verdict": "Non-stationary"
+      }
+    },
+    "anomalies": {
+      "total_flagged_weeks": 14,
+      "consensus_anomalies_ge2": 5,
+      "positive_spikes": 12,
+      "unusual_drops": 2,
+      "top_5_anomalies": [
+        {
+          "week_ending": "2014-03-23",
+          "sales": 38176.81,
+          "z_score_raw": 3.57,
+          "stl_resid_z": -0.15,
+          "methods_triggered": 2,
+          "type": "Positive Spike",
+          "top_driver_order": "2014-03-18 | Technology (Machines) | $22,638 (Sean Miller)"
+        },
+        {
+          "week_ending": "2017-11-19",
+          "sales": 35344.42,
+          "z_score_raw": 3.2,
+          "stl_resid_z": -0.16,
+          "methods_triggered": 2,
+          "type": "Positive Spike",
+          "top_driver_order": "2017-11-17 | Technology (Copiers) | $10,500 (Hunter Lopez)"
+        },
+        {
+          "week_ending": "2017-12-03",
+          "sales": 32354.57,
+          "z_score_raw": 2.81,
+          "stl_resid_z": -0.23,
+          "methods_triggered": 2,
+          "type": "Positive Spike",
+          "top_driver_order": "2017-12-02 | Technology (Phones) | $2,480 (Juliana Krohn)"
+        },
+        {
+          "week_ending": "2014-09-14",
+          "sales": 31458.98,
+          "z_score_raw": 2.69,
+          "stl_resid_z": -0.16,
+          "methods_triggered": 2,
+          "type": "Positive Spike",
+          "top_driver_order": "2014-09-08 | Technology (Machines) | $8,160 (Becky Martin)"
+        },
+        {
+          "week_ending": "2017-11-05",
+          "sales": 31325.57,
+          "z_score_raw": 2.67,
+          "stl_resid_z": 0.06,
+          "methods_triggered": 2,
+          "type": "Positive Spike",
+          "top_driver_order": "2017-11-04 | Technology (Machines) | $8,000 (Grant Thornton)"
+        }
+      ]
+    },
+    "yearly_summary": {
+      "2014": {
+        "sales": 483966.13,
+        "profit": 49556.03,
+        "orders": 969,
+        "quantity": 7579,
+        "yoy_growth_pct": null,
+        "profit_margin_pct": 10.24
+      },
+      "2015": {
+        "sales": 470532.51,
+        "profit": 61618.6,
+        "orders": 1038,
+        "quantity": 7979,
+        "yoy_growth_pct": -2.78,
+        "profit_margin_pct": 13.1
+      },
+      "2016": {
+        "sales": 609205.6,
+        "profit": 81795.17,
+        "orders": 1315,
+        "quantity": 9837,
+        "yoy_growth_pct": 29.47,
+        "profit_margin_pct": 13.43
+      },
+      "2017": {
+        "sales": 733215.26,
+        "profit": 93439.27,
+        "orders": 1687,
+        "quantity": 12476,
+        "yoy_growth_pct": 20.36,
+        "profit_margin_pct": 12.74
+      }
+    },
+    "seasonality_summary": {
+      "peak_month": 11,
+      "peak_month_avg_sales": 88115.27,
+      "trough_month": 2,
+      "trough_month_avg_sales": 14937.81,
+      "peak_to_trough_ratio": 5.9,
+      "q4_revenue_share_pct": 38.23,
+      "nov_dec_revenue_share_pct": 29.51,
+      "best_dow": "Monday",
+      "best_dow_avg_sales": 2062.2,
+      "worst_dow": "Wednesday",
+      "worst_dow_avg_sales": 422.0
+    },
+    "segments": {
+      "category": {
+        "Technology": {
+          "total_sales": 836154.03,
+          "share_pct": 36.4
+        },
+        "Furniture": {
+          "total_sales": 741718.42,
+          "share_pct": 32.29
+        },
+        "Office Supplies": {
+          "total_sales": 719047.03,
+          "share_pct": 31.3
+        }
+      },
+      "region": {
+        "West": {
+          "total_sales": 725457.82,
+          "share_pct": 31.58
+        },
+        "East": {
+          "total_sales": 678499.87,
+          "share_pct": 29.54
+        },
+        "Central": {
+          "total_sales": 501239.89,
+          "share_pct": 21.82
+        },
+        "South": {
+          "total_sales": 391721.91,
+          "share_pct": 17.05
+        }
+      },
+      "segment": {
+        "Consumer": {
+          "total_sales": 1161401.34,
+          "share_pct": 50.56
+        },
+        "Corporate": {
+          "total_sales": 706146.37,
+          "share_pct": 30.74
+        },
+        "Home Office": {
+          "total_sales": 429371.78,
+          "share_pct": 18.69
+        }
+      }
+    }
+  },
+  "weekly_modeling": {
+    "split_date": "2017-01-01",
+    "train_weeks": 155,
+    "test_weeks": 52,
+    "ml_train_rows": 103,
+    "n_features": 49,
+    "best_model": "Ridge Regression",
+    "best_ml_cv_model": "Ridge Regression",
+    "ensemble_members": [
+      "SARIMA",
+      "Holt-Winters ETS",
+      "Ridge Regression"
+    ],
+    "best_tree_for_importance": "Random Forest",
+    "top_10_features": [
+      {
+        "feature": "day_of_year",
+        "importance": 0.26302
+      },
+      {
+        "feature": "lag_52",
+        "importance": 0.12022
+      },
+      {
+        "feature": "time_idx",
+        "importance": 0.07485
+      },
+      {
+        "feature": "week_of_year",
+        "importance": 0.05393
+      },
+      {
+        "feature": "month",
+        "importance": 0.03537
+      },
+      {
+        "feature": "lag_3",
+        "importance": 0.03362
+      },
+      {
+        "feature": "lag_8",
+        "importance": 0.0305
+      },
+      {
+        "feature": "roll_mean_26",
+        "importance": 0.03044
+      },
+      {
+        "feature": "lag_1",
+        "importance": 0.03029
+      },
+      {
+        "feature": "roll_std_4",
+        "importance": 0.02533
+      }
+    ],
+    "leaderboard": [
+      {
+        "Model": "Ridge Regression",
+        "Type": "Linear ML (Direct)",
+        "CV_RMSE": 5952.57,
+        "MAE": 4591.99,
+        "RMSE": 6122.07,
+        "MAPE_pct": 38.79,
+        "sMAPE_pct": 34.38,
+        "WAPE_pct": 32.72,
+        "R2": 0.4223,
+        "Bias_USD": -1604.86,
+        "Total_Rev_Err_pct": -11.43
+      },
+      {
+        "Model": "Ensemble (Top 3)",
+        "Type": "Blend Ensemble",
+        "CV_RMSE": NaN,
+        "MAE": 4968.94,
+        "RMSE": 6548.23,
+        "MAPE_pct": 41.26,
+        "sMAPE_pct": 37.0,
+        "WAPE_pct": 35.4,
+        "R2": 0.3391,
+        "Bias_USD": -1826.8,
+        "Total_Rev_Err_pct": -13.02
+      },
+      {
+        "Model": "Random Forest",
+        "Type": "Tree ML (Recursive)",
+        "CV_RMSE": 6437.48,
+        "MAE": 5044.12,
+        "RMSE": 6563.3,
+        "MAPE_pct": 42.67,
+        "sMAPE_pct": 39.0,
+        "WAPE_pct": 35.94,
+        "R2": 0.3361,
+        "Bias_USD": -1966.39,
+        "Total_Rev_Err_pct": -14.01
+      },
+      {
+        "Model": "XGBoost",
+        "Type": "Gradient Boosting (Recursive)",
+        "CV_RMSE": 7005.95,
+        "MAE": 5166.1,
+        "RMSE": 6613.34,
+        "MAPE_pct": 49.77,
+        "sMAPE_pct": 39.41,
+        "WAPE_pct": 36.81,
+        "R2": 0.3259,
+        "Bias_USD": -492.19,
+        "Total_Rev_Err_pct": -3.51
+      },
+      {
+        "Model": "SARIMA",
+        "Type": "Statistical",
+        "CV_RMSE": NaN,
+        "MAE": 5434.94,
+        "RMSE": 6756.23,
+        "MAPE_pct": 50.0,
+        "sMAPE_pct": 40.48,
+        "WAPE_pct": 38.72,
+        "R2": 0.2965,
+        "Bias_USD": -877.62,
+        "Total_Rev_Err_pct": -6.25
+      },
+      {
+        "Model": "LightGBM",
+        "Type": "Gradient Boosting (Recursive)",
+        "CV_RMSE": 6728.19,
+        "MAE": 5193.14,
+        "RMSE": 6790.13,
+        "MAPE_pct": 44.35,
+        "sMAPE_pct": 40.7,
+        "WAPE_pct": 37.0,
+        "R2": 0.2894,
+        "Bias_USD": -1779.42,
+        "Total_Rev_Err_pct": -12.68
+      },
+      {
+        "Model": "Holt-Winters ETS",
+        "Type": "Statistical",
+        "CV_RMSE": NaN,
+        "MAE": 6178.03,
+        "RMSE": 7917.55,
+        "MAPE_pct": 49.25,
+        "sMAPE_pct": 51.92,
+        "WAPE_pct": 44.02,
+        "R2": 0.0338,
+        "Bias_USD": -2997.93,
+        "Total_Rev_Err_pct": -21.36
+      },
+      {
+        "Model": "Seasonal Naive",
+        "Type": "Baseline",
+        "CV_RMSE": NaN,
+        "MAE": 7174.53,
+        "RMSE": 9256.28,
+        "MAPE_pct": 62.27,
+        "sMAPE_pct": 57.93,
+        "WAPE_pct": 51.12,
+        "R2": -0.3205,
+        "Bias_USD": -2335.73,
+        "Total_Rev_Err_pct": -16.64
+      }
+    ],
+    "model_metadata": {
+      "Seasonal Naive": {
+        "type": "Baseline",
+        "params": {
+          "period": 52
+        }
+      },
+      "Holt-Winters ETS": {
+        "type": "Statistical",
+        "params": {
+          "trend": "add",
+          "damped_trend": true,
+          "seasonal": "mul"
+        },
+        "aicc": 2786.12
+      },
+      "SARIMA": {
+        "type": "Statistical",
+        "order": [
+          1,
+          1,
+          1
+        ],
+        "fourier_k": 3,
+        "aicc": 3107.05
+      },
+      "Ridge Regression": {
+        "type": "Linear ML (Direct)",
+        "features": "Calendar+Fourier+Trend",
+        "params": {
+          "alpha": 25.0
+        }
+      },
+      "Random Forest": {
+        "type": "Tree ML (Recursive)",
+        "params": {
+          "n_estimators": 250,
+          "max_depth": 8,
+          "min_samples_leaf": 4
+        }
+      },
+      "LightGBM": {
+        "type": "Gradient Boosting (Recursive)",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.03,
+          "num_leaves": 7,
+          "min_child_samples": 5
+        }
+      },
+      "XGBoost": {
+        "type": "Gradient Boosting (Recursive)",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.03,
+          "max_depth": 3,
+          "subsample": 0.85,
+          "colsample_bytree": 0.8
+        }
+      },
+      "Ensemble (Top 3)": {
+        "type": "Blend Ensemble",
+        "members": [
+          "SARIMA",
+          "Holt-Winters ETS",
+          "Ridge Regression"
+        ],
+        "selection_rule": "Statistical pair (SARIMA + Holt-Winters ETS) + best train-CV ML model"
+      }
+    },
+    "one_step_ml_diagnostics": {
+      "Random Forest": {
+        "MAE": 5259.3,
+        "RMSE": 6808.64,
+        "MAPE_pct": 43.19,
+        "sMAPE_pct": 40.03,
+        "WAPE_pct": 37.47,
+        "R2": 0.2855,
+        "Bias_USD": -2210.63,
+        "Total_Rev_Err_pct": -15.75
+      },
+      "LightGBM": {
+        "MAE": 5643.45,
+        "RMSE": 7359.78,
+        "MAPE_pct": 45.29,
+        "sMAPE_pct": 44.64,
+        "WAPE_pct": 40.21,
+        "R2": 0.1652,
+        "Bias_USD": -2689.67,
+        "Total_Rev_Err_pct": -19.16
+      },
+      "XGBoost": {
+        "MAE": 5573.15,
+        "RMSE": 7213.37,
+        "MAPE_pct": 50.54,
+        "sMAPE_pct": 42.03,
+        "WAPE_pct": 39.71,
+        "R2": 0.198,
+        "Bias_USD": -1274.19,
+        "Total_Rev_Err_pct": -9.08
+      }
+    },
+    "best_model_residual_diagnostics": {
+      "mean_error": 1604.86,
+      "std_error": 5965.61,
+      "skewness": 0.53,
+      "ljung_box_stat": 9.524,
+      "ljung_box_pvalue": 0.4832,
+      "shapiro_stat": 0.9659,
+      "shapiro_pvalue": 0.141,
+      "white_noise_pass": true
+    }
+  },
+  "monthly_benchmark": {
+    "train_months": 36,
+    "test_months": 12,
+    "best_model": "SARIMA (m=12)",
+    "leaderboard": [
+      {
+        "Model": "SARIMA (m=12)",
+        "Type": "Statistical",
+        "MAE": 13004.25,
+        "RMSE": 15491.85,
+        "MAPE_pct": 25.73,
+        "sMAPE_pct": 23.46,
+        "WAPE_pct": 21.28,
+        "R2": 0.6387,
+        "Bias_USD": 1427.96,
+        "Total_Rev_Err_pct": 2.34
+      },
+      {
+        "Model": "Holt-Winters ETS (m=12)",
+        "Type": "Statistical",
+        "MAE": 11451.52,
+        "RMSE": 15601.71,
+        "MAPE_pct": 18.05,
+        "sMAPE_pct": 20.62,
+        "WAPE_pct": 18.74,
+        "R2": 0.6336,
+        "Bias_USD": -8867.92,
+        "Total_Rev_Err_pct": -14.51
+      },
+      {
+        "Model": "Aggregated Weekly (Ridge Regression)",
+        "Type": "Bottom-Up Weekly",
+        "MAE": 12576.76,
+        "RMSE": 16563.3,
+        "MAPE_pct": 21.32,
+        "sMAPE_pct": 21.66,
+        "WAPE_pct": 20.58,
+        "R2": 0.587,
+        "Bias_USD": -7238.2,
+        "Total_Rev_Err_pct": -11.85
+      },
+      {
+        "Model": "Seasonal Naive (m=12)",
+        "Type": "Baseline",
+        "MAE": 15467.89,
+        "RMSE": 18985.7,
+        "MAPE_pct": 24.52,
+        "sMAPE_pct": 28.77,
+        "WAPE_pct": 25.32,
+        "R2": 0.4574,
+        "Bias_USD": -10334.14,
+        "Total_Rev_Err_pct": -16.91
+      }
+    ],
+    "model_metadata": {
+      "Seasonal Naive (m=12)": {
+        "type": "Baseline"
+      },
+      "Holt-Winters ETS (m=12)": {
+        "type": "Statistical",
+        "params": {
+          "trend": null,
+          "damped_trend": false,
+          "seasonal": "add"
+        },
+        "aicc": 699.58
+      },
+      "SARIMA (m=12)": {
+        "type": "Statistical",
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          12
+        ],
+        "aicc": 203.93
+      },
+      "Aggregated Weekly (Ridge Regression)": {
+        "type": "Bottom-Up Weekly"
+      }
+    }
+  },
+  "future_forecast": {
+    "weekly_26w": {
+      "model_used": "Ridge Regression",
+      "horizon_weeks": 26,
+      "start_date": "2017-12-31",
+      "end_date": "2018-06-24",
+      "total_forecast_sales": 320735.42,
+      "avg_weekly_forecast": 12335.98,
+      "peak_week_date": "2017-12-31",
+      "peak_week_sales": 19235.81,
+      "trough_week_date": "2018-02-25",
+      "trough_week_sales": 9221.07,
+      "h1_2018_matched_weeks": 25,
+      "h1_2018_matched_forecast": 301499.61,
+      "prior_year_same_weeks_sales": 240314.39,
+      "projected_yoy_growth_pct": 25.46,
+      "interval_base_rmse": 6122.07
+    },
+    "monthly_12m": {
+      "model_used": "Monthly Blend (50% Holt-Winters ETS + 50% SARIMA)",
+      "horizon_months": 12,
+      "start_date": "2018-01-01",
+      "end_date": "2018-12-01",
+      "total_forecast_sales": 826824.67,
+      "prior_12m_actual_sales": 733215.26,
+      "projected_annual_growth_pct": 12.77,
+      "peak_month_date": "2018-11",
+      "peak_month_sales": 110649.75,
+      "trough_month_date": "2018-02",
+      "trough_month_sales": 35963.31,
+      "q4_forecast_share_pct": 34.48,
+      "monthly_table": [
+        {
+          "month": "2018-01",
+          "forecast_sales": 47622.72,
+          "lower_80": 27470.55,
+          "upper_80": 67774.89
+        },
+        {
+          "month": "2018-02",
+          "forecast_sales": 35963.31,
+          "lower_80": 15513.32,
+          "upper_80": 56413.29
+        },
+        {
+          "month": "2018-03",
+          "forecast_sales": 70367.82,
+          "lower_80": 49620.02,
+          "upper_80": 91115.62
+        },
+        {
+          "month": "2018-04",
+          "forecast_sales": 53367.21,
+          "lower_80": 32321.59,
+          "upper_80": 74412.82
+        },
+        {
+          "month": "2018-05",
+          "forecast_sales": 60086.88,
+          "lower_80": 38743.45,
+          "upper_80": 81430.31
+        },
+        {
+          "month": "2018-06",
+          "forecast_sales": 59478.7,
+          "lower_80": 37837.46,
+          "upper_80": 81119.95
+        },
+        {
+          "month": "2018-07",
+          "forecast_sales": 56858.31,
+          "lower_80": 34919.25,
+          "upper_80": 78797.37
+        },
+        {
+          "month": "2018-08",
+          "forecast_sales": 61906.31,
+          "lower_80": 39669.43,
+          "upper_80": 84143.18
+        },
+        {
+          "month": "2018-09",
+          "forecast_sales": 96048.53,
+          "lower_80": 73513.84,
+          "upper_80": 118583.22
+        },
+        {
+          "month": "2018-10",
+          "forecast_sales": 74258.62,
+          "lower_80": 51426.11,
+          "upper_80": 97091.12
+        },
+        {
+          "month": "2018-11",
+          "forecast_sales": 110649.75,
+          "lower_80": 87519.42,
+          "upper_80": 133780.07
+        },
+        {
+          "month": "2018-12",
+          "forecast_sales": 100216.51,
+          "lower_80": 76788.37,
+          "upper_80": 123644.65
+        }
+      ]
+    }
+  }
+}

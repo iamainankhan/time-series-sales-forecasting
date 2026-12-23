@@ -1,0 +1,9 @@
+Model,Type,CV_RMSE,MAE,RMSE,MAPE_pct,sMAPE_pct,WAPE_pct,R2,Bias_USD,Total_Rev_Err_pct
+Ridge Regression,Linear ML (Direct),5952.57,4591.99,6122.07,38.79,34.38,32.72,0.4223,-1604.86,-11.43
+Ensemble (Top 3),Blend Ensemble,,4968.94,6548.23,41.26,37.0,35.4,0.3391,-1826.8,-13.02
+Random Forest,Tree ML (Recursive),6437.48,5044.12,6563.3,42.67,39.0,35.94,0.3361,-1966.39,-14.01
+XGBoost,Gradient Boosting (Recursive),7005.95,5166.1,6613.34,49.77,39.41,36.81,0.3259,-492.19,-3.51
+SARIMA,Statistical,,5434.94,6756.23,50.0,40.48,38.72,0.2965,-877.62,-6.25
+LightGBM,Gradient Boosting (Recursive),6728.19,5193.14,6790.13,44.35,40.7,37.0,0.2894,-1779.42,-12.68
+Holt-Winters ETS,Statistical,,6178.03,7917.55,49.25,51.92,44.02,0.0338,-2997.93,-21.36
+Seasonal Naive,Baseline,,7174.53,9256.28,62.27,57.93,51.12,-0.3205,-2335.73,-16.64
